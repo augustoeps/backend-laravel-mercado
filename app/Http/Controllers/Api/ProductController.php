@@ -19,6 +19,23 @@ class ProductController extends Controller
     
     public function store(Request $request)
     {
+        //validar datos
+
+        $validated = $request->validate([
+
+            'name' => 'required|string|max:255',
+            'price' => 'required|numeric',
+            'stock' => 'required|integer|min:0',
+            'description' => 'nullable|string',
+            'category' => 'nullable|string',
+            'image' => 'required|string|max:255'
+            
+
+        ]);
+
+        $product = Product::create($validated);
+
+        return response()->json($product,201);
         
     }
 

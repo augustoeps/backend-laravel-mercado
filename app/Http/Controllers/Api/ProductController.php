@@ -48,12 +48,28 @@ class ProductController extends Controller
     
     public function update(Request $request, string $id)
     {
+
+        $product = Product::findOrFail($id);
+        $product->stock = $request->input('stock', $product->stock); 
+        $product->save();
+
+        return response()->json($product);
         
     }
 
     
     public function destroy(string $id)
     {
+        $product = Product::findOrFail($id);
+
+        if (!$product) {
+            return response()->json(['message' => 'Producto no encontrado'], 404);
+        }
+
+        $product->delete();
+
+        return response()->json(['message' => 'Producto eliminado con éxito']);
+
         
     }
 }
